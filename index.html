@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ain't a Word! — Quiz: Where did this word travel from?</title>
+<meta name="description" content="10 quick questions about everyday English words. Guess where each word traveled from — then read its real story. Ain't a word. It's history.">
+<meta property="og:title" content="Where did this word travel from? — Ain't a Word! quiz">
+<meta property="og:description" content="Tea, robot, ketchup, kangaroo… 10 everyday words, 10 journeys. How many can you guess?">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo.png">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root{
+    --cream:#F7EEDD; --navy:#12243D; --terra:#C96A3B; --terra-dark:#9E4E24;
+    --gold:#E8B84B; --ink:#1B2A3D; --card:#FFF9EE; --ok:#1E6B3A; --bad:#A52A1B;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.55; font-size:18px}
+  header{background:var(--navy); color:#fff; text-align:center; padding:28px 16px 24px}
+  header img{width:132px; height:132px; border-radius:24px; display:block; margin:0 auto 14px}
+  header .name{font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700}
+  header h1{font-size:clamp(30px,7vw,44px); line-height:1.15; margin:8px auto 6px; max-width:640px}
+  header h1 .bang{color:var(--terra)}
+  header p{color:#E9DFC9; max-width:560px; margin:0 auto}
+  main{max-width:640px; margin:0 auto; padding:22px 16px 40px}
+  .card{background:var(--card); border:2px solid #E7D9BE; border-radius:20px; padding:24px 20px;
+    box-shadow:0 4px 18px rgba(18,36,61,.08)}
+  .progress{height:12px; background:#EBDCBE; border-radius:99px; overflow:hidden; margin-bottom:10px}
+  .progress > div{height:100%; width:0; background:var(--terra); border-radius:99px; transition:width .35s ease}
+  .meta{display:flex; justify-content:space-between; font-size:15px; font-weight:600; color:#5A4A2E; margin-bottom:14px}
+  .word{font-size:clamp(38px,10vw,56px); font-weight:800; color:var(--navy); text-align:center;
+    letter-spacing:.01em; margin:6px 0 2px}
+  .ask{text-align:center; font-size:19px; margin-bottom:20px}
+  .options{display:grid; gap:12px}
+  button.opt{font:inherit; font-size:18px; font-weight:600; text-align:left; cursor:pointer;
+    background:#fff; color:var(--ink); border:2px solid var(--navy); border-radius:14px;
+    padding:16px 18px; min-height:60px; width:100%}
+  button.opt:hover:not(:disabled){background:#FDF3DF}
+  button.opt:focus-visible, .btn:focus-visible, input:focus-visible{outline:3px solid var(--terra-dark); outline-offset:2px}
+  button.opt.correct{background:#E3F2E6; border-color:var(--ok); color:var(--ok)}
+  button.opt.wrong{background:#FBE7E2; border-color:var(--bad); color:var(--bad)}
+  button.opt:disabled{cursor:default; opacity:.92}
+  .feedback{margin-top:18px; border-left:6px solid var(--gold); background:#FBF1D8;
+    padding:14px 16px; border-radius:0 14px 14px 0}
+  .feedback .verdict{font-weight:800; font-size:20px; margin-bottom:4px}
+  .feedback .verdict.ok{color:var(--ok)} .feedback .verdict.bad{color:var(--bad)}
+  .route{font-weight:700; color:var(--navy); margin-top:8px}
+  .btn{display:inline-block; font:inherit; font-size:18px; font-weight:700; cursor:pointer;
+    border-radius:14px; padding:16px 22px; min-height:60px; text-align:center; text-decoration:none; border:2px solid var(--navy)}
+  .btn-primary{background:var(--navy); color:#fff; width:100%; margin-top:18px}
+  .btn-primary:hover{background:#1C3659}
+  .btn-gold{background:var(--gold); color:var(--navy); width:100%}
+  .btn-ghost{background:#fff; color:var(--navy); width:100%}
+  .btn[aria-disabled="true"]{background:#EFE6D2; color:#6B5B3E; border-color:#CBBd97; cursor:not-allowed}
+  .hidden{display:none !important}
+  .score{font-size:clamp(52px,14vw,76px); font-weight:800; color:var(--navy); text-align:center; line-height:1}
+  .score small{font-size:26px; color:#5A4A2E}
+  .title-result{text-align:center; font-size:24px; font-weight:800; color:var(--terra-dark); margin:8px 0 4px}
+  .center{text-align:center}
+  .stack{display:grid; gap:12px; margin-top:18px}
+  section.capture{margin-top:26px}
+  section.capture h2, section.cta h2{font-size:22px; color:var(--navy); margin-bottom:8px}
+  label.consent{display:flex; gap:12px; align-items:flex-start; margin:14px 0; cursor:pointer}
+  label.consent input{width:26px; height:26px; flex:0 0 auto; margin-top:2px; accent-color:var(--terra-dark)}
+  input[type="email"]{font:inherit; width:100%; padding:15px 16px; min-height:58px;
+    border:2px solid var(--navy); border-radius:14px; background:#fff; color:var(--ink)}
+  .small{font-size:15px; color:#5A4A2E}
+  .notice{background:#FBF1D8; border:2px dashed var(--terra); border-radius:14px; padding:14px 16px; margin-top:12px}
+  footer{text-align:center; padding:8px 16px 36px; color:#5A4A2E; font-size:15px}
+  footer a{color:var(--terra-dark); font-weight:700}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  @media (prefers-reduced-motion: reduce){ .progress > div{transition:none} }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Ain't a Word! logo — a cream speech bubble with a gold map pin">
+  <div class="name">Ain't a Word! · It's history</div>
+  <h1>Where did this word travel from<span class="bang">?</span></h1>
+  <p>10 quick questions about words you say every day. Guess the journey — then read the real story.</p>
+</header>
+
+<main>
+  <!-- QUIZ -->
+  <div class="card" id="quiz-card">
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <div class="meta"><span id="counter">Question 1 of 10</span><span id="points">Score: 0</span></div>
+    <div class="word" id="word">tea</div>
+    <p class="ask" id="ask">Where did this word travel from?</p>
+    <div class="options" id="options" role="group" aria-label="Answer choices"></div>
+    <div class="feedback hidden" id="feedback" aria-live="polite">
+      <div class="verdict" id="verdict"></div>
+      <p id="story"></p>
+      <p class="route" id="route"></p>
+    </div>
+    <button class="btn btn-primary hidden" id="next">Next word →</button>
+  </div>
+
+  <!-- RESULT -->
+  <div class="card hidden" id="result-card" aria-live="polite">
+    <p class="center" style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5A4A2E">Your result</p>
+    <div class="score"><span id="final-score">0</span><small> / 10</small></div>
+    <p class="title-result" id="final-title"></p>
+    <p class="center" id="final-text"></p>
+    <div class="stack">
+      <button class="btn btn-gold" id="share">Share my result</button>
+      <button class="btn btn-ghost" id="again">Play again</button>
+    </div>
+    <p class="small center" id="share-note" role="status"></p>
+
+    <section class="capture" aria-labelledby="capture-h">
+      <h2 id="capture-h">One word story a week?</h2>
+      <p>Leave your email and we will send new word stories from the channel. No spam, we never sell your data, and you can leave at any time. Totally optional.</p>
+      <div id="capture-live" class="hidden">
+        <form id="capture-form" novalidate>
+          <label class="sr-only" for="email">Your email</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          <label class="consent">
+            <input type="checkbox" id="consent">
+            <span>Yes, email me news and new word stories from <strong>Ain't a Word!</strong> I can unsubscribe whenever I want.</span>
+          </label>
+          <button class="btn btn-primary" type="submit" style="margin-top:0">Send me word stories</button>
+          <p class="small" id="capture-note" role="status"></p>
+        </form>
+      </div>
+      <div id="capture-off" class="notice">
+        <strong>Almost ready:</strong> the email list is not switched on yet, so we are not collecting any emails here today. Follow the channel on YouTube and you will not miss the launch.
+      </div>
+    </section>
+
+    <section class="cta" style="margin-top:26px" aria-labelledby="cta-h">
+      <h2 id="cta-h">Keep traveling</h2>
+      <div class="stack" style="margin-top:10px">
+        <a class="btn btn-primary" style="margin-top:0" href="https://www.youtube.com/@aintawordchannel" target="_blank" rel="noopener">▶ Watch Ain't a Word! on YouTube</a>
+        <span class="btn" aria-disabled="true">📖 E-book “50 words that traveled the world” — coming soon</span>
+        <span class="btn" aria-disabled="true">✏️ Name story &amp; naming — coming soon</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p><strong>Ain't a Word!</strong> — It's history. Every word has a story. We follow it.</p>
+  <p>Answers checked against the Online Etymology Dictionary, Merriam-Webster and the Macquarie Dictionary. Where scholars are not sure, we say so.</p>
+</footer>
+
+<script>
+"use strict";
+/* Email capture config — mirrors the PT quiz pattern (Google Forms, free).
+   To switch capture ON: create the Google Form in the channel account, then fill
+   formAction (…/formResponse) and the two entry IDs. Until then the page shows
+   an honest "not switched on yet" notice and collects nothing. No secret keys. */
+const CAPTURE = { formAction: "", emailEntry: "", resultEntry: "" };
+
+const QUESTIONS = [
+ {word:"tea",
+  options:["From China, by sea with Dutch ships","From India, with British soldiers","From Japan, with Zen monks"],
+  answer:0,
+  story:"English “tea” came by sea: Dutch traders took the word thee from the Hokkien pronunciation tê in Fujian, China. The land route gave other languages a different sound — chai and cha, from Mandarin chá. Same leaf, two roads, two words.",
+  route:"China (tê) → Dutch thee → tea · land route: chá → chai"},
+ {word:"avocado",
+  options:["From a Spanish word for “lawyer”","From Nahuatl, the Aztec language","From Portuguese sailors in Brazil"],
+  answer:1,
+  story:"The Aztecs called the fruit āhuacatl in Nahuatl. Spanish turned it into aguacate — and then the sound drifted toward an old Spanish word for “lawyer”, giving English “avocado”. Guacamole keeps the original: āhuaca- + molli, “sauce”.",
+  route:"Nahuatl āhuacatl → Spanish aguacate → avocado"},
+ {word:"robot",
+  options:["From Japanese factory slang","From Greek “machine man”","From Czech robota, “forced labor”"],
+  answer:2,
+  story:"“Robot” was born in a play: R.U.R. (1920), by Czech writer Karel Čapek. His brother Josef suggested the name, from robota — the forced labor peasants once owed their lords. The first robots were not metal; they were workers who could not say no.",
+  route:"Czech robota “forced labor” → R.U.R. (1920) → robot"},
+ {word:"kangaroo",
+  options:["It means “I don't understand”","From gangurru, a Guugu Yimidhirr word for the animal","From a Dutch word for “jumper”"],
+  answer:1,
+  story:"The famous story — that a local man answered “I don't understand” — is a myth. Gangurru is a real word in Guugu Yimidhirr, an Aboriginal language of far north Queensland, naming a large dark kangaroo. Cook's crew wrote it down in 1770.",
+  route:"Guugu Yimidhirr gangurru → kangaroo (1770)"},
+ {word:"salary",
+  options:["From Latin sal, “salt”","From a Roman coin called a salar","From Greek “monthly gift”"],
+  answer:0,
+  story:"Salary comes from Latin salārium, built on sal, “salt”. You will often hear that Roman soldiers were paid in salt — but no ancient source actually says that. The salt connection is real; exactly why is still a puzzle, and honest dictionaries say so.",
+  route:"Latin sal “salt” → salārium → salary"},
+ {word:"coffee",
+  options:["From Kaffa, a region of Ethiopia","From Arabic qahwa, via Turkish kahve","From an Italian word for “dark”"],
+  answer:1,
+  story:"The word traveled with the drink: Arabic qahwa — an old poetic word for wine, reused for the new brew — became Turkish kahve, then Dutch koffie and English coffee. The Kaffa-region story is popular, but linguists do not support it.",
+  route:"Arabic qahwa → Turkish kahve → Dutch koffie → coffee"},
+ {word:"pajamas",
+  options:["From French “night clothes”","From Hindi, from Persian “leg clothing”","From a brand name in London"],
+  answer:1,
+  story:"Pajamas started as daytime trousers in India. Hindi pājāma came from Persian pāy-jāma: pāy, “leg”, + jāma, “garment” — literally “leg clothing”. Europeans in India adopted them for sleeping, and the word came home with them around 1800.",
+  route:"Persian pāy-jāma “leg clothing” → Hindi pājāma → pajamas"},
+ {word:"tsunami",
+  options:["Japanese: “harbor wave”","Japanese: “earthquake water”","Hawaiian: “great wave”"],
+  answer:0,
+  story:"Tsunami is Japanese tsu, “harbor”, + nami, “wave” — a “harbor wave”. The name fits what people saw: out at sea the wave can pass unnoticed, but in the harbor it rises and destroys. English borrowed the word in 1896.",
+  route:"Japanese tsu “harbor” + nami “wave” → tsunami"},
+ {word:"ketchup",
+  options:["From an American tomato brand","From Cantonese “tomato juice”","Probably from Hokkien kê-chiap, pickled-fish brine"],
+  answer:2,
+  story:"Ketchup had no tomatoes for its first two centuries. The name probably comes from Hokkien kê-chiap, the brine of pickled fish, carried through Malay kecap to English sailors in the 1680s. Mushroom and oyster ketchups came before the red one. Scholars still debate the exact route — so we say “probably”.",
+  route:"Hokkien kê-chiap → Malay kecap → ketchup (tomatoes joined later)"},
+ {word:"orange",
+  options:["The color was named first, then the fruit","From Sanskrit nāraṅga — and it lost its first “n”","From the French town of Orange"],
+  answer:1,
+  story:"The fruit came first; the color was named after it, centuries later. The word traveled from Sanskrit nāraṅga through Persian nārang and Arabic nāranj. Spanish kept the n — naranja — but in French “une narange” was misheard as “une arange”, and the n fell off.",
+  route:"Sanskrit nāraṅga → Persian → Arabic nāranj → orange (n lost on the way)"}
+];
+
+const $ = id => document.getElementById(id);
+let i = 0, score = 0, answered = false;
+
+function render(){
+  answered = false;
+  const q = QUESTIONS[i];
+  $("bar").style.width = (i / QUESTIONS.length * 100) + "%";
+  $("counter").textContent = "Question " + (i+1) + " of " + QUESTIONS.length;
+  $("points").textContent = "Score: " + score;
+  $("word").textContent = q.word;
+  $("feedback").classList.add("hidden");
+  $("next").classList.add("hidden");
+  const box = $("options"); box.innerHTML = "";
+  q.options.forEach((text, idx) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button"; b.textContent = text;
+    b.addEventListener("click", () => choose(idx, b));
+    box.appendChild(b);
+  });
+}
+
+function choose(idx, btn){
+  if (answered) return; answered = true;
+  const q = QUESTIONS[i], right = idx === q.answer;
+  if (right) score++;
+  [...$("options").children].forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.answer){ b.classList.add("correct"); b.textContent = "✓ " + b.textContent; }
+    else if (j === idx){ b.classList.add("wrong"); b.textContent = "✗ " + b.textContent; }
+  });
+  $("points").textContent = "Score: " + score;
+  const v = $("verdict");
+  v.textContent = right ? "✓ Exactly right!" : "✗ Not this time — here is the real journey:";
+  v.className = "verdict " + (right ? "ok" : "bad");
+  $("story").textContent = q.story;
+  $("route").textContent = "🗺 " + q.route;
+  $("feedback").classList.remove("hidden");
+  const next = $("next");
+  next.textContent = i === QUESTIONS.length - 1 ? "See my result →" : "Next word →";
+  next.classList.remove("hidden");
+  next.focus();
+}
+
+$("next").addEventListener("click", () => {
+  i++;
+  if (i < QUESTIONS.length) render(); else showResult();
+});
+
+function resultTitle(s){
+  if (s === 10) return ["Word Traveler, First Class","A perfect map. You followed every word home."];
+  if (s >= 8)  return ["Seasoned Word Traveler","Almost every journey guessed. The words tried to hide — you found them."];
+  if (s >= 5)  return ["Curious Explorer","Half the map is yours already. The other half is where the fun is."];
+  if (s >= 3)  return ["Word Tourist","Everyday words are sneakier than they look. Now you know some of their secrets."];
+  return ["Just Landed","Perfect starting point: every word you say has a story you have not heard yet."];
+}
+
+function showResult(){
+  $("quiz-card").classList.add("hidden");
+  $("result-card").classList.remove("hidden");
+  $("final-score").textContent = score;
+  const [title, text] = resultTitle(score);
+  $("final-title").textContent = title;
+  $("final-text").textContent = text;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+$("again").addEventListener("click", () => {
+  i = 0; score = 0;
+  $("result-card").classList.add("hidden");
+  $("quiz-card").classList.remove("hidden");
+  $("share-note").textContent = "";
+  render();
+});
+
+$("share").addEventListener("click", async () => {
+  const [title] = resultTitle(score);
+  const text = "I scored " + score + "/10 on “Where did this word travel from?” — I'm a " +
+    title + ". Tea, robot, ketchup… can you beat me? Ain't a word. It's history. " + location.href;
+  try {
+    if (navigator.share){ await navigator.share({title:"Ain't a Word! quiz", text}); }
+    else { await navigator.clipboard.writeText(text); $("share-note").textContent = "Copied! Paste it anywhere to challenge a friend."; }
+  } catch(e){ /* user cancelled share */ }
+});
+
+/* Email capture: only live when CAPTURE is configured (see top of script). */
+if (CAPTURE.formAction && CAPTURE.emailEntry){
+  $("capture-off").classList.add("hidden");
+  $("capture-live").classList.remove("hidden");
+  $("capture-form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const email = $("email").value.trim(), note = $("capture-note");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ note.textContent = "Please check the email address."; return; }
+    if (!$("consent").checked){ note.textContent = "Please tick the box so we know you want the emails."; return; }
+    const data = new FormData();
+    data.append(CAPTURE.emailEntry, email);
+    if (CAPTURE.resultEntry) data.append(CAPTURE.resultEntry, "Quiz EN: " + score + "/10");
+    try {
+      await fetch(CAPTURE.formAction, {method:"POST", mode:"no-cors", body:data});
+      note.textContent = "You're in! Watch your inbox for the next word story.";
+      ev.target.reset();
+    } catch(e){ note.textContent = "Something went wrong — please try again in a minute."; }
+  });
+}
+
+render();
+</script>
+</body>
+</html>
